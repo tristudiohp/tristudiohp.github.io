@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 -28 400 400" role="img" aria-label="TRIStudio">
+  <!-- 按 tristudio.github.io/images/avatar.png 手工描摹：正方形画布、居中、透明背景 -->
+  <style>
+    g { stroke: #1c1c1e; }
+    @media (prefers-color-scheme: dark) { g { stroke: #ececf0; } }
+  </style>
+  <g fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M210 72 L352 326 H68 Z"/>
+    <path d="M187 190 V250 M226 190 V253"/>
+    <path d="M278 97 L350 18 M285 110 L373 68 M283 130 H392"/>
+  </g>
+</svg>

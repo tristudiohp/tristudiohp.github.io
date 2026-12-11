@@ -1,0 +1,327 @@
+/* =========================================================
+   TRIStudio Homepage — 按 TRIStudioVisual.pptx 视觉规范
+   单一品牌蓝 #009EFF + 白底；全大写、宽字距；实心蓝三角
+   ========================================================= */
+
+:root {
+  --blue: #009eff;
+  --ink: #0b2c46;            /* 正文长段落用深蓝墨色，保证可读性 */
+  --white: #fff;
+  --pad: clamp(20px, 3.5vw, 48px);
+  --track: .2em;             /* 对应幻灯片里的"分散对齐"宽字距（等宽字体本身较宽，字距相应收紧） */
+  --nav-size: clamp(13px, 1.35vw, 18px);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  /* 英文用编程等宽字体（按系统自动挑选：macOS → SF Mono / Menlo，Windows → Cascadia / Consolas，
+     Linux → DejaVu / Liberation Mono）；等宽字体里没有的中文字自动落到后面的中文黑体 */
+  --font: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", "Cascadia Mono", "Cascadia Code",
+    Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", monospace;
+  --mono: var(--font);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--white);
+  color: var(--blue);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--blue); color: var(--white); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+
+.caps { text-transform: uppercase; letter-spacing: var(--track); }
+
+/* ---------- 品牌三角 ---------- */
+.mark {
+  display: block;
+  width: clamp(26px, 3.5vw, 44px);
+  aspect-ratio: 46 / 41;
+  background: url(/assets/mark.svg) center / contain no-repeat;  /* 不用 clip-path，免得裁掉运动模糊 */
+}
+
+/* ---------- 导航：HOME / ARTICLE / WORKS / ABOUT ---------- */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4em clamp(18px, 6.5vw, 96px);
+  font-size: var(--nav-size);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+}
+.nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1em;
+  white-space: nowrap;
+}
+.nav a + a::before { content: "/"; letter-spacing: 0; }
+.nav .label {
+  display: inline-block;
+  padding: .55em .7em .55em 1em;  /* 右侧少一点，抵消字距尾巴 */
+}
+
+/* =========================================================
+   统一按钮激活效果（同 ARTICLE 列表）：
+   悬停 / 键盘聚焦时，蓝色从左向右铺满，文字反白；离开时收回
+   ========================================================= */
+.fill {
+  position: relative;
+  isolation: isolate;
+  transition: color .45s var(--ease);
+}
+.fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .45s var(--ease);
+  z-index: -1;
+}
+a:hover > .fill, a:focus-visible > .fill,
+a.fill:hover, a.fill:focus-visible { color: var(--white); }
+a:hover > .fill::before, a:focus-visible > .fill::before,
+a.fill:hover::before, a.fill:focus-visible::before { transform: scaleX(1); }
+
+/* 当前页的导航项默认填满；同一时间只允许一个选中：
+   鼠标悬停 / 聚焦到其它项时，当前项收回；移开且未点击时再铺回来 */
+.nav a[aria-current="page"] > .fill { color: var(--white); }
+.nav a[aria-current="page"] > .fill::before { transform: scaleX(1); }
+.nav:has(a:not([aria-current]):hover, a:not([aria-current]):focus-visible)
+  a[aria-current="page"] > .fill { color: var(--blue); }
+.nav:has(a:not([aria-current]):hover, a:not([aria-current]):focus-visible)
+  a[aria-current="page"] > .fill::before { transform: scaleX(0); }
+
+/* =========================================================
+   首页：落地态（幻灯片 1，居中）→ 首页态（幻灯片 2，左下）
+   ========================================================= */
+.home {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--pad);
+}
+.brand { display: flex; flex-direction: column; align-items: flex-start; }
+.brand .mark { margin: 0 0 clamp(10px, 1.6vw, 20px) .55em; }
+.brand-title {
+  margin: 0;
+  font-size: clamp(16px, 1.7vw, 22px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.brand-sub {
+  margin: .5em 0 0;
+  font-size: var(--nav-size);
+  line-height: 1.4;
+}
+.home .nav { margin: clamp(22px, 4vw, 52px) 0 0; }
+.copy {
+  margin: clamp(28px, 6vw, 72px) 0 0;
+  font-size: clamp(11px, 1.05vw, 14px);
+  line-height: 1;
+}
+
+/* 落地态：整体居中，副标题和版权先不出现 */
+.landing .home { justify-content: center; align-items: center; text-align: center; }
+.landing .brand { align-items: center; }
+.landing .brand .mark { margin-left: 0; }
+.landing .brand-sub,
+.landing .copy { display: none; }
+.landing .home .nav { justify-content: center; }
+
+/* =========================================================
+   内页（幻灯片 3）：左上导航 + 大标题 + 署名 + 右侧目录
+   ========================================================= */
+.page-head { padding: var(--pad) var(--pad) 0; }
+.page-head .nav { margin-left: -1em; }   /* 让 HOME 色块左缘对齐内容 */
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) 1fr;
+  gap: 48px;
+  padding: clamp(40px, 7vw, 96px) var(--pad) 0;
+}
+.page-title {
+  margin: 0;
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.byline {
+  margin: .5em 0 0;
+  font-size: var(--nav-size);
+  line-height: 1.5;
+}
+
+/* 右侧目录 + 竖条指示器 */
+.toc {
+  position: sticky;
+  top: var(--pad);
+  align-self: start;
+  justify-self: end;
+  margin-top: .9em;
+  display: flex;
+  gap: 22px;
+}
+.toc ol { list-style: none; margin: 0; padding: 0; text-align: right; }
+.toc li + li { margin-top: 1em; }
+.toc a {
+  display: block;
+  padding: .35em .45em .35em .7em;
+  font-size: clamp(11px, .95vw, 12.5px);
+  line-height: 1.4;
+  opacity: .45;
+  transition: opacity .3s;
+}
+.toc a:hover, .toc a.is-active { opacity: 1; }
+.toc-track { position: relative; width: 5px; }
+.toc-bar {
+  position: absolute;
+  left: 0;
+  width: 5px;
+  top: var(--bar-top, 0);
+  height: var(--bar-h, 20px);
+  background: var(--blue);
+  transition: top .55s var(--ease), height .55s var(--ease);
+}
+
+/* ---------- 正文 ---------- */
+.prose { margin-top: clamp(36px, 5vw, 64px); color: var(--ink); }
+.prose h2 {
+  margin: 2.6em 0 .8em;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+  scroll-margin-top: var(--pad);
+}
+.prose h2:first-child { margin-top: 0; }
+.prose p, .prose li { margin: 0 0 1.1em; }
+.prose ul { padding-left: 1.2em; }
+.prose li::marker { color: var(--blue); }
+.prose a { color: var(--blue); border-bottom: 1px solid currentColor; }
+.prose strong { color: var(--blue); }
+.prose blockquote {
+  margin: 0 0 2em;
+  padding: 0;
+  color: var(--blue);
+  font-size: 15px;
+}
+.prose code {
+  font-family: var(--mono);
+  font-size: .86em;
+  color: var(--blue);
+}
+.prose pre {
+  margin: 1.4em 0;
+  padding: 20px 22px;
+  background: var(--blue);
+  color: var(--white);
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.prose pre code { color: inherit; font-size: inherit; }
+
+/* ---------- 列表（ARTICLE / WORKS） ---------- */
+.index { list-style: none; margin: clamp(36px, 5vw, 64px) 0 0; padding: 0; }
+.index li { border-top: 1px solid var(--blue); }
+.index li:last-child { border-bottom: 1px solid var(--blue); }
+.index a, .index .row {
+  display: grid;
+  grid-template-columns: 9em 1fr auto;
+  gap: 20px;
+  align-items: baseline;
+  padding: 20px 0;
+  position: relative;
+  isolation: isolate;
+}
+.index a::before {
+  /* 悬停时蓝色从左向右铺满 */
+  content: "";
+  position: absolute;
+  inset: 0 -12px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .45s var(--ease);
+  z-index: -1;
+}
+.index a:hover::before, .index a:focus-visible::before { transform: scaleX(1); }
+.index a:hover, .index a:focus-visible { color: var(--white); }
+.index .date { font-size: 13px; letter-spacing: .12em; }
+.index .name { font-size: 18px; line-height: 1.5; }
+.index .go { font-size: 13px; letter-spacing: var(--track); }
+.index .row { opacity: .45; }
+
+/* ---------- 页脚（内页） ---------- */
+.foot {
+  padding: clamp(64px, 10vw, 120px) var(--pad) var(--pad);
+  font-size: clamp(11px, 1.05vw, 14px);
+  line-height: 1;
+}
+
+/* =========================================================
+   入场动画：初始隐藏状态（JS 接管；JS 失效时 4 秒后自动显示）
+   ========================================================= */
+.js [data-sweep] { opacity: 0; animation: failsafe 0s 4.5s forwards; }
+.js:not(.landing) .nav [data-sweep] { opacity: 1; animation: none; }
+@keyframes failsafe { to { opacity: 1; } }
+
+/* 跨页面视图过渡：导航与当前项色块在页面之间平滑移动 */
+/* ---------- 过渡编排 ----------
+   跨页面（点击选单）：导航作为一个整体保持不动 / 平移到新位置，不再重播入场；
+   只有内容区淡出，新页面内容再做从左到右的扫入。
+   落地 → 首页（同页面）：三角、标题、每个导航项各自从居中移到左下。 */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: site-nav; }
+.vt-landing .mark { view-transition-name: mark; }
+.vt-landing .brand-title { view-transition-name: brand-title; }
+.vt-landing .nav a:nth-child(1) { view-transition-name: nav-1; }
+.vt-landing .nav a:nth-child(2) { view-transition-name: nav-2; }
+.vt-landing .nav a:nth-child(3) { view-transition-name: nav-3; }
+.vt-landing .nav a:nth-child(4) { view-transition-name: nav-4; }
+
+::view-transition-group(*) { animation-duration: .65s; animation-timing-function: var(--ease); }
+/* 导航自身新旧快照不交叉淡化（内容一样），只做位移，避免"闪一下" */
+::view-transition-old(site-nav) { animation: none; opacity: 0; }
+::view-transition-new(site-nav) { animation: none; }
+::view-transition-old(root) { animation: .2s ease-in both fade-out; }
+::view-transition-new(root) { animation: .2s .1s ease-out both fade-in; }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-sweep] { opacity: 1; animation: none; }
+  *, *::before, *::after { transition: none !important; }
+  @view-transition { navigation: none; }
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 900px) {
+  .page { grid-template-columns: 1fr; }
+  .toc { display: none; }
+}
+@media (max-width: 560px) {
+  :root { --track: .12em; }
+  :root { --nav-size: 12px; }
+  .nav { gap: .6em 8px; }
+  .nav a { gap: .5em; }
+  .nav .label { padding: .55em .35em .55em .6em; }
+  .page-head .nav { margin-left: -.6em; }
+  .index a, .index .row { grid-template-columns: 1fr auto; }
+  .index .date { grid-column: 1 / -1; }
+}

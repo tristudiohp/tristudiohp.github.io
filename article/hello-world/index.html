@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>你好，世界 — TRIStudio</title>
+  <meta name="description" content="TRIStudio 的主页换了个新家：这里会写什么，以及如何开始。">
+  <meta name="theme-color" content="#009eff">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="TRIStudio Homepage" href="/atom.xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/assets/main.js" defer></script>
+</head>
+<body>
+  <header class="page-head">
+    <nav class="nav" aria-label="主导航">
+      <a href="/"><span class="label fill">Home</span></a>
+      <a href="/article/" aria-current="page"><span class="label fill">Article</span></a>
+      <a href="/works/"><span class="label fill">Works</span></a>
+      <a href="/about/"><span class="label fill">About</span></a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div>
+      <header>
+        <h1 class="page-title caps" data-sweep>Hello, World</h1>
+        <p class="byline caps" data-sweep>Kimo(TRIStudio) / 2026.12.11</p>
+      </header>
+      <article class="prose" data-sweep>
+        <blockquote><p>这是一篇占位文章，用来展示文章页的排版效果。之后可以直接替换成正式内容。</p></blockquote>
+
+        <h2 id="main-propose">Main Propose</h2>
+        <p>2019 年，我们用 Gridea 搭了第一个小站：一个头像、一行标题、四个导航链接，然后……就没有然后了。七年后，我们按照新的 Visual Guide 把这里重新做了一遍，让它真正成为 TRIStudio 的家。</p>
+        <p>这个网站会用来发布三类内容：</p>
+        <ul>
+          <li><strong>文章</strong>：技术笔记、学习总结与排错记录，力求写得清楚、可复现。</li>
+          <li><strong>作品</strong>：每个项目从想法、原型到上线的完整过程，包括那些最后没做成的。</li>
+          <li><strong>动态</strong>：活动、分享会与招新信息，也可以通过 <a href="/atom.xml">RSS</a> 订阅。</li>
+        </ul>
+        <p>视觉上只用一种颜色：品牌蓝 <code>#009EFF</code>。标题全部大写、拉开字距，标志是一个实心的蓝色三角——"TRI" 就是三角（triangle）。</p>
+
+        <h2 id="quick-start">Quick Start</h2>
+        <p>整个网站是纯静态的 HTML、CSS 和一小段 JS，没有构建步骤。写一篇新文章只需要复制一个目录：</p>
+<pre><code>cp -r article/hello-world article/my-new-post
+# 编辑 article/my-new-post/index.html：标题、署名、正文与右侧目录
+# 在 article/index.html 和 atom.xml 里加上新文章的链接
+git add . &amp;&amp; git commit -m "Add article: my-new-post" &amp;&amp; git push</code></pre>
+        <p>右侧目录里的每一项对应正文里一个带 <code>id</code> 的二级标题；滚动时蓝色竖条会自动跟到当前章节。</p>
+        <p>本地预览：在仓库根目录运行 <code>python3 -m http.server</code>，然后打开 <code>localhost:8000</code>。</p>
+      </article>
+    </div>
+    <aside class="toc" aria-label="目录" data-sweep>
+      <ol>
+          <li><a class="caps fill" href="#main-propose">Main Propose</a></li>
+          <li><a class="caps fill" href="#quick-start">Quick Start</a></li>
+      </ol>
+      <div class="toc-track"><span class="toc-bar"></span></div>
+    </aside>
+  </main>
+
+  <footer class="foot caps">(C) TRISTUDIO 2026 - 2027</footer>
+</body>
+</html>

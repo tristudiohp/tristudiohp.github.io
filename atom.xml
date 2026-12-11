@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>TRIStudio Homepage</title>
+  <link href="https://tristudiohp.github.io/atom.xml" rel="self"/>
+  <link href="https://tristudiohp.github.io/"/>
+  <id>https://tristudiohp.github.io/</id>
+  <updated>2026-12-11T00:00:00Z</updated>
+  <author><name>TRIStudio</name></author>
+  <icon>https://tristudiohp.github.io/assets/mark.svg</icon>
+
+  <entry>
+    <title>你好，世界：TRIStudio Homepage 重新开张</title>
+    <link href="https://tristudiohp.github.io/article/hello-world/"/>
+    <id>https://tristudiohp.github.io/article/hello-world/</id>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <author><name>Kimo</name></author>
+    <summary>TRIStudio 的主页按照新的 Visual Guide 重新做了一遍：这里会写什么，以及如何开始。</summary>
+  </entry>
+</feed>
